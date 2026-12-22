@@ -1,0 +1,10 @@
+---
+- name: "XYZ: uninstall"
+  when: var.xyz != 'none'
+  block:
+    - name: "prepare task 1"
+      debug:
+        msg: "NOOP: prepare task 1"
+    - name: "deploy task 1"
+      debug:
+        msg: "NOOP: deploy task 1"

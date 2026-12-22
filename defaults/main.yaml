@@ -1,0 +1,7 @@
+---
+# General defaults
+playbook_action: 'bootstrap' # default behavior of Ansible plays is bootstrapping and updating
+# Role defaults (add all essential facts, typically as dictionary)
+var:
+  xyz: "value"
+  excpetion: 'literal or regex'

@@ -1,0 +1,45 @@
+---
+argument_specs:
+  main:
+    short_description: "Main tasks of role 'ansible-role-template'"
+    description:
+      - "These are the main tasks of role 'ansible-role-tempate'."
+      - Role is designed to work with cloudia-4man orchestration (github.com/0x01af/cloudia-4man), but could also be used in any playbook.
+      - If playbook_action is not defined, role executes all bootstrap tasks by default (see bootstrap.yaml).
+    author:
+      - Olaf Sonderegger (github.com/0x01af)
+    options:
+      <dict name>:
+        type: "dict"
+        description: "Role's essential facts"
+        required: false
+        # version_added: '0.0.1'
+        default: # needs to match with /defaults/main.yaml
+          myapp_host: "bar.foo"
+          myapp_exclude_host: true
+          myapp_path: "/etc/myapp"
+        options:
+          myapp_host:
+            type: "str"
+            choices:
+              - "foo.bar"
+              - "bar.foo"
+              - "ansible.foo.bar"
+            required: true
+            description: "A string value with a limited list of allowed choices."
+
+          myapp_exclude_host:
+            type: "bool"
+            required: true
+            description: "A boolean value."
+
+          myapp_path:
+            type: "path"
+            required: true
+            description: "A path value."
+
+          original_name:
+            type: list
+            elements: "str"
+            required: false
+            description: "An optional list of string values."
