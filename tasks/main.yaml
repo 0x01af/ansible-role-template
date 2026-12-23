@@ -1,18 +1,9 @@
 ---
-# Add all essentail role facts (corresponding to "/defaults/main.yaml")
-- name: 'Validating role facts'
-  ansible.builtin.assert:
-    that:
-      - playbook_action is not falsy
-      - var is not falsy
-      - var.xyz is not falsy
-    fail_msg: "Undefined role fact: One or more essential role fact is not defined! Please check your inventory."
-
-# Change to available playbook actions
-- name: 'Validating playbook action'
-  ansible.builtin.assert:
-    that: playbook_action in ['bootstrap', 'housekeeping', 'shutdown', 'uninstall']
-    fail_msg: "Invalid playbook action: '{{ playbook_action }}'! Allowed values are: bootstrap, housekeeping, shutdown, uninstall"
-
 - name: 'Run playbook action of role'
+  when: playbook_action in ['bootstrap', 'housekeeping', 'shutdown', 'uninstall']
   ansible.builtin.include_tasks: "{{ playbook_action }}.yaml"
+
+- name: 'If playbook action is not available'
+  when: playbook_action not in ['bootstrap', 'housekeeping', 'shutdown', 'uninstall']
+  ansible.builtin.debug:
+    msg: "INFO: Playbook action '{{ playbook_action }}' is not available! Role accepts: bootstrap, housekeeping, shutdown, uninstall"
