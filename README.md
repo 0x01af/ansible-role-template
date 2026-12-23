@@ -25,3 +25,11 @@ The project **Cloudia as foreman** can control Ansible plays by setting variable
 
 > [!NOTE]
 > If your own project doesn't use `playbook_action`, than the Ansible role works as expected: It only bootstraps the options.
+
+## Requirements
+This role needs following prerequisites:
+* none (no dependencies & no specific environment)
+
+## Author
+Get in contact with me by visiting my Github profile, and start a PR:
+Olaf Sonderegger (github.com/0x01af)
