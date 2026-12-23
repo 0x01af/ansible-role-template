@@ -26,6 +26,16 @@ The project **Cloudia as foreman** can control Ansible plays by setting variable
 > [!NOTE]
 > If your own project doesn't use `playbook_action`, than the Ansible role works as expected: It only bootstraps the options.
 
+## Configuration
+Customize the deployed software by overriding the role's variables in your inventory.
+
+> [!IMPORTANT]
+> Ensure you mirror the dictionary structure defined in `defaults/main.yaml`.
+
+| Variable | Default Value | Description |
+| --- | --- | --- |
+
+
 ## Requirements
 This role needs following prerequisites:
 * none (no dependencies & no specific environment)
