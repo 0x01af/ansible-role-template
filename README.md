@@ -30,10 +30,16 @@ The project **Cloudia as foreman** can control Ansible plays by setting variable
 Customize the deployed software by overriding the role's variables in your inventory.
 
 > [!IMPORTANT]
-> Ensure you mirror the dictionary structure defined in `defaults/main.yaml`.
+> Make sure to copy the following dictionary structure into your inventory and override at least all variables defined in `defaults/main.yaml`.
+
+```yaml
+dictionary:
+  structure: 1
+```
 
 | Variable | Default Value | Description |
 | --- | --- | --- |
+| dictionary.structure | 1 | Example |
 
 
 ## Requirements
