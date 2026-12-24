@@ -33,6 +33,8 @@ Customize the deployed software by overriding the role's variables in your inven
 > Make sure to copy the following dictionary structure into your inventory and override at least all variables defined in `defaults/main.yaml`.
 
 ```yaml
+---
+# Example: <ansible-tole-template>-configs.yaml
 dictionary:
   structure: 1
 ```
@@ -40,6 +42,25 @@ dictionary:
 | Variable | Default Value | Description |
 | --- | --- | --- |
 | dictionary.structure | 1 | Example |
+
+## Secrets
+Please provide the following secrets as dictionary structure based on your preferred secret handling.
+
+```yaml
+---
+# Example: <ansible-role-template>-secrets.yaml
+###
+# WARNING: This is not for production usage!
+###
+# In a productive inventory, encrypt this file secrets.yaml by ansible-vault first.
+# Afterwards, change all secrets with your own values.
+#
+# Eg.
+# > ansible-vault encrypt secrets.yaml
+# > ansible-vault edit secrets.yaml
+vault_dictionary:
+  structure_token: "T0K3N-EX4MPLE-DON-T-WORK-DON-T-USE" 
+```
 
 
 ## Requirements
