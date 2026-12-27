@@ -18,8 +18,8 @@ This role can deploy and operate following options:
 The project **Cloudia as foreman** can control Ansible plays by setting variable `playbook_action`. This role provides tasks for following `playbook_action`:
 | `playbook_action` Value | Description |
 | --- | --- |
-| **bootstrap** (default) | install/update/configure, it's the production-ready default behavior |
-| **housekeeping** | save/backup/clean logs/remove temporary |
+| **bootstrap** (default) | install/update/configure, it's the typically behavior of Ansible playbooks |
+| **housekeeping** | save/backup/clean logs/remove temporary/verify/validate/test |
 | **shutdown** | save/backup/stop |
 | **uninstall** | save/backup/stop/uninstall/remove files |
 
