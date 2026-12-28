@@ -8,3 +8,20 @@
     - name: "deploy task 1"
       debug:
         msg: "NOOP: deploy task 1"
+
+### KEEP IN MIND:
+# if Longhorn PVC are used:
+# inspired by:
+# - Claude AI with reference to https://github.com/longhorn/longhorn/discussions/4240
+- name: "Bei der Nutzung von Longhorn müssen Workloads explizit auf 0 skaliert und die Volumes getrennt werden statt per Drain auf Kubernetes-Cluster-Ebene heruntergefahren."
+  kubernetes.core.k8s_scale:
+    api_version: apps/v1
+    kind: "{{ item.kind }}" # StatefulSet / ReplicaSet -> Deployment
+    name: "{{ item.name }}"
+    namespace: "{{ item.ns }}"
+    replicas: 0
+    wait: true
+    wait_timeout: "{{ k3s_scale_timeout }}" # 
+  loop: "{{ k3s_scale_list }}"
+  loop_control:
+    label: "{{ item.ns }}/{{ item.kind }}/{{ item.name }}"
