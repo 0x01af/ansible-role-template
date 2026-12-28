@@ -13,6 +13,7 @@
 # if Longhorn PVC are used:
 # inspired by:
 # - Claude AI with reference to https://github.com/longhorn/longhorn/discussions/4240
+# - https://longhorn.io/docs/1.13.1/nodes-and-volumes/volumes/detaching-volumes/
 - name: "Bei der Nutzung von Longhorn müssen Workloads explizit auf 0 skaliert und die Volumes getrennt werden statt per Drain auf Kubernetes-Cluster-Ebene heruntergefahren."
   kubernetes.core.k8s_scale:
     api_version: apps/v1
